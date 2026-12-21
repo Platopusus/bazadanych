@@ -1,4 +1,4 @@
-# Tworzymy plik app.py zawierający interfejs Streamlit
+# Tworzymy czysty plik app.py, który importuje logikę z pliku magazyn.py
 app_py_content = """
 import streamlit as st
 import pandas as pd
@@ -9,7 +9,7 @@ st.set_page_config(page_title="System Zarządzania Magazynem", layout="centered"
 st.title("📦 Magazyn Herbaty - Etap 1")
 st.write("Aplikacja demonstracyjna działająca w pamięci RAM (Session State).")
 
-# Inicjalizacja danych w sesji (generowane tylko raz)
+# Inicjalizacja danych w sesji (generowane tylko raz na sesję z modułu magazyn)
 if "towary" not in st.session_state:
     st.session_state["towary"] = mg.generuj_towary(seed=42)
 
@@ -23,7 +23,7 @@ with st.form("formularz_operacji"):
     
     zatwierdz = st.form_submit_button("Zatwierdź operację")
 
-# Obsługa wysłania formularza
+# Obsługa wysłania formularza i wywołanie funkcji z mg
 if zatwierdz:
     if not nazwa_towaru:
         st.error("Błąd: Nazwa towaru nie może być pusta!")
@@ -36,11 +36,10 @@ if zatwierdz:
                 st.session_state["towary"] = mg.wydanie(st.session_state["towary"], nazwa_towaru, ilosc)
                 st.success(f"Pomyślnie wydano {ilosc} szt. towaru '{nazwa_towaru}'!")
         except ValueError as e:
-            # Wyświetlenie błędu zgłoszonego przez logikę biznesową
             st.error(f"Błąd: {e}")
 
 # Prezentacja aktualnego stanu magazynowego
-st.subheader("Aktualna lista towarów")
+st.subheader("Aktualny stan magazynu")
 st.dataframe(st.session_state["towary"], use_container_width=True)
 
 # Wizualizacja dodatkowej funkcji (podsumowanie sumaryczne)
@@ -49,4 +48,4 @@ st.metric(label="Łączna liczba jednostek w magazynie", value=laczna_ilosc)
 """
 with open("app.py", "w", encoding="utf-8") as f:
     f.write(app_py_content.strip())
-print("Utworzono plik app.py")
+print("Przywrócono wieloplikową strukturę app.py korzystającą z magazyn.py!")
