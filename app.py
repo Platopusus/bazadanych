@@ -1,8 +1,12 @@
-# Tworzymy plik app.py bezpośrednio w środowisku Colab
+# Tworzymy bezpieczny plik app.py wymuszający przeładowanie modułu magazyn.py
 app_py_content = """
 import streamlit as st
 import pandas as pd
+import importlib
 import magazyn as mg
+
+# Wymuszenie przeładowania modułu magazyn, aby zapobiec błędom pamięci podręcznej (AttributeError) w Streamlit Cloud
+importlib.reload(mg)
 
 st.set_page_config(page_title="System Zarządzania Magazynem", layout="centered")
 
@@ -51,4 +55,4 @@ with col2:
 """
 with open("app.py", "w", encoding="utf-8") as f:
     f.write(app_py_content.strip())
-print("Utworzono plik app.py w katalogu po lewej stronie!")
+print("Zaktualizowano plik app.py o mechanizm reload modułu po lewej stronie!")
