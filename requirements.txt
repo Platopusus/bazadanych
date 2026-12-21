@@ -1,2 +1,7 @@
-streamlit
+# Tworzymy plik requirements.txt bezpośrednio w środowisku Colab
+requirements_content = """streamlit
 pandas
+"""
+with open("requirements.txt", "w", encoding="utf-8") as f:
+    f.write(requirements_content.strip())
+print("Utworzono plik requirements.txt w katalogu po lewej stronie!")
